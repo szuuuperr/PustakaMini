@@ -15,7 +15,15 @@ PustakaMini adalah aplikasi katalog buku pribadi berbasis Flutter untuk mencatat
    - `SourceSans3-Regular.ttf`
    - `SourceSans3-SemiBold.ttf`
    *(Unduh keluarga font dari Google Fonts, ambil berkas TTF statis, lalu sesuaikan namanya seperti daftar di atas.)*
-2. Jalankan perintah berikut di root proyek:
+2. Konfigurasi Firebase (wajib sekali, sebelum `flutter run`):
+   ```bash
+   dart pub global activate flutterfire_cli
+   flutterfire configure
+   ```
+   Perintah ini menimpa `lib/firebase_options.dart` dengan konfigurasi proyek Anda dan membuat `android/app/google-services.json`.
+   Di Firebase Console, aktifkan **Authentication > Sign-in method > Email/Password** dan buat database **Cloud Firestore**.
+3. Terapkan aturan keamanan Firestore dari `firestore.rules` (salin isinya ke Firebase Console > Firestore > Rules, atau `firebase deploy --only firestore:rules`).
+4. Jalankan aplikasi dari root proyek:
    ```bash
    flutter pub get
    flutter run
@@ -23,7 +31,7 @@ PustakaMini adalah aplikasi katalog buku pribadi berbasis Flutter untuk mencatat
 
 ## Struktur Folder
 
-Tanda `[x]` menunjukkan folder/berkas yang sudah dibuat di repo, sedangkan `[ ]` belum dibuat pada tahap setup ini:
+Tanda `[x]` menunjukkan folder/berkas yang sudah dibuat di repo, sedangkan `[ ]` belum dibuat:
 
 ```text
 lib/
@@ -31,42 +39,44 @@ lib/
   [x] app/
     [x] routes.dart             # AppRoutes & AppRouter.onGenerateRoute
     [x] theme.dart              # token warna, tema terang & gelap
+  [x] firebase_options.dart     # placeholder; diganti hasil flutterfire configure
   [ ] config/
     [ ] api_config.dart         # base URL & (opsional) API key
   [ ] core/
     [ ] utils/                  # fungsi bantu murni (validator, formatter, isbn_utils)
     [ ] constants.dart
-  [ ] models/
-    [ ] book.dart
-    [ ] app_user.dart
-  [ ] services/
-    [ ] auth_service.dart
-    [ ] firestore_service.dart
-    [ ] local_db_service.dart
-    [ ] prefs_service.dart
-    [ ] books_api_service.dart
-  [ ] repositories/
-    [ ] book_repository.dart
-  [ ] providers/
+  [x] models/
+    [x] book.dart               # Book: fromJson/fromMap/toMap/copyWith
+    [x] app_user.dart           # AppUser + profil Firestore
+  [x] services/
+    [x] auth_service.dart       # FirebaseAuth + pesan error Bahasa Indonesia
+    [x] firestore_service.dart  # CRUD users/{uid} & users/{uid}/books
+    [x] local_db_service.dart   # sqflite: cache, status synced, tombstone hapus
+    [x] prefs_service.dart      # SharedPreferences: isDarkMode, catalogView
+    [ ] books_api_service.dart  # http -> Google Books (Orang 3)
+  [x] repositories/
+    [x] book_repository.dart    # gabung Firestore + SQLite (cache/sinkron)
+  [ ] providers/                # sementara memakai stub di lib/dev/
     [ ] auth_provider.dart
     [ ] book_provider.dart
     [ ] settings_provider.dart
   [x] screens/
-    [x] splash_screen.dart      # placeholder langkah 4
-    [x] login_screen.dart       # placeholder langkah 4
-    [x] register_screen.dart    # placeholder langkah 4
-    [x] home_screen.dart        # placeholder langkah 4
-    [x] add_book_screen.dart    # placeholder langkah 4
-    [x] book_detail_screen.dart # placeholder langkah 4
-    [x] edit_book_screen.dart   # placeholder langkah 4
-    [x] collection_screen.dart  # placeholder langkah 4
-    [x] profile_screen.dart     # placeholder langkah 4
-    [x] scan_isbn_screen.dart   # placeholder langkah 4
-  [ ] widgets/
-    [ ] book_card.dart  status_chip.dart  app_drawer.dart
-    [ ] cover_image.dart  empty_state.dart  error_box.dart
-    [ ] scan_overlay.dart  book_form.dart
+    [x] splash_screen.dart      # cek sesi -> Beranda/Login
+    [x] login_screen.dart       # masuk email + sandi
+    [x] register_screen.dart    # daftar akun
+    [x] home_screen.dart        # katalog list/grid, cari, filter favorit
+    [x] add_book_screen.dart    # form manual + cari Google Books + pindai ISBN
+    [x] book_detail_screen.dart # detail, toggle, edit, hapus
+    [x] edit_book_screen.dart   # ubah data buku
+    [x] collection_screen.dart  # tab Favorit & Dipinjam
+    [x] profile_screen.dart     # profil, tema, tampilan katalog
+    [x] scan_isbn_screen.dart   # kamera mobile_scanner -> pop(isbn)
+  [x] widgets/
+    [x] book_card.dart  status_chip.dart  app_drawer.dart
+    [x] cover_image.dart  empty_state.dart  error_box.dart
+    [x] scan_overlay.dart  book_form.dart  app_dialogs.dart  user_avatar.dart
 [x] assets/fonts/
+[x] firestore.rules             # security rules users/{uid}
 [ ] screenshots/
 [x] test/widget_test.dart       # smoke test PustakaApp
 [x] README.md
@@ -78,16 +88,16 @@ lib/
 |---|---|
 | Job 1 — Pengenalan Flutter | `lib/main.dart`, `README.md`, struktur `lib/` |
 | Job 2 — Dasar Dart | — |
-| Job 3 — OOP & Async | — |
-| Job 4 — Widget | `lib/main.dart`, 10 layar placeholder di `lib/screens/*_screen.dart` |
-| Job 5 — Layout Dasar | — |
-| Job 6 — Responsif & Reusable | — |
+| Job 3 — OOP & Async | `lib/models/book.dart`, `lib/models/app_user.dart` (class, `fromJson`/`toMap`, `copyWith`), `async/await` + `try-catch` di service/repository |
+| Job 4 — Widget | `lib/main.dart`, layar di `lib/screens/`, widget reusable di `lib/widgets/` |
+| Job 5 — Layout Dasar | `lib/screens/book_detail_screen.dart`, `lib/widgets/book_card.dart` (Row/Column/Container/Stack/Expanded) |
+| Job 6 — Responsif & Reusable | `lib/widgets/book_card.dart`, `status_chip.dart`, grid responsif di `home_screen.dart` |
 | Job 7 — Sesuai Lab Sheet | — |
 | Job 8 — Navigasi | `lib/app/routes.dart`, `lib/screens/splash_screen.dart` (navigasi uji sementara) |
-| Job 9 — State Management | — |
-| Job 10 — Penyimpanan Lokal | — |
+| Job 9 — State Management | Sementara `lib/dev/*_provider_stub.dart`; provider asli di `lib/providers/` menyusul (Orang 3) |
+| Job 10 — Penyimpanan Lokal | `lib/services/local_db_service.dart` (sqflite), `lib/services/prefs_service.dart` (SharedPreferences) |
 | Job 11 — Sesuai Lab Sheet | — |
-| Job 12 — Firebase | — |
+| Job 12 — Firebase | `lib/services/auth_service.dart`, `lib/services/firestore_service.dart`, `lib/firebase_options.dart`, `firestore.rules` |
 | REST API (Google Books) | — |
 
 ## Sumber Luar
@@ -98,13 +108,11 @@ lib/
 
 ### Paket Dart/Flutter (`pubspec.yaml`)
 Saat ini terpasang di `pubspec.yaml`:
-- `flutter` (SDK)
-- `cupertino_icons` (`^1.0.8`)
-- `flutter_test` (SDK, `dev_dependencies`)
-- `flutter_lints` (`^6.0.0`, `dev_dependencies`)
+- `provider`, `shared_preferences`, `sqflite`, `path`, `http`, `mobile_scanner`
+- `firebase_core`, `firebase_auth`, `cloud_firestore`
+- `cupertino_icons`, `flutter_lints` (`dev_dependencies`)
 
-Paket wajib proyek (belum berhasil ditambahkan karena kendala TLS ke `https://pub.dev` saat setup):
-- `provider`, `shared_preferences`, `sqflite`, `path`, `http`, `firebase_core`, `firebase_auth`, `cloud_firestore`, `mobile_scanner`
+Catatan: `lib/firebase_options.dart` masih placeholder. Jalankan `flutterfire configure` (lihat langkah menjalankan) sebelum aplikasi dijalankan agar Firebase aktif.
 
 ## Catatan API Key
 
