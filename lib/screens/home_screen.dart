@@ -2,16 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../app/routes.dart';
-// SEMENTARA: stub BookProvider & SettingsProvider; diganti saat integrasi.
-import '../dev/book_provider_stub.dart';
-import '../dev/book_stub.dart';
-import '../dev/settings_provider_stub.dart';
+import '../models/book.dart';
+import '../providers/book_provider.dart';
+import '../providers/settings_provider.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/book_card.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/error_box.dart';
 
-/// Layar 4: Beranda / Rak buku — menampilkan katalog, pencarian, filter favorit, dan tampilan list/grid.
+/// Layar Beranda / Rak Buku.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -25,6 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+
     _searchController = TextEditingController(
       text: context.read<BookProvider>().query,
     );
@@ -48,10 +48,15 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.pushNamed(context, AppRoutes.bookDetail, arguments: book.id);
   }
 
+  void _openOnlineSearch() {
+    Navigator.pushNamed(context, AppRoutes.apiBookList);
+  }
+
   @override
   Widget build(BuildContext context) {
     final bookProvider = context.watch<BookProvider>();
     final settings = context.watch<SettingsProvider>();
+
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
@@ -67,7 +72,9 @@ class _HomeScreenState extends State<HomeScreen> {
             return IconButton(
               icon: const Icon(Icons.menu),
               tooltip: 'Buka menu',
-              onPressed: () => Scaffold.of(context).openDrawer(),
+              onPressed: () {
+                Scaffold.of(context).openDrawer();
+              },
             );
           },
         ),
@@ -84,7 +91,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.pushNamed(context, AppRoutes.bookAdd),
+        onPressed: () {
+          Navigator.pushNamed(context, AppRoutes.bookAdd);
+        },
         icon: const Icon(Icons.add),
         label: const Text('Tambah buku'),
       ),
@@ -113,6 +122,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         style: textTheme.headlineLarge?.copyWith(fontSize: 32),
                       ),
                       const SizedBox(height: 16),
+
+                      // Pencarian katalog buku lokal.
                       TextField(
                         controller: _searchController,
                         textInputAction: TextInputAction.search,
@@ -134,12 +145,33 @@ class _HomeScreenState extends State<HomeScreen> {
                           context.read<BookProvider>().setQuery(value);
                         },
                       ),
+
                       const SizedBox(height: 12),
+
+                      // Tombol menuju pencarian Google Books API.
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: _openOnlineSearch,
+                          icon: const Icon(Icons.travel_explore),
+                          label: const Text('Cari Buku Online'),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 12),
+
                       Row(
                         children: [
                           Expanded(
                             child: Text(
-                              '${books.length} buku · ${_syncLabel(bookProvider.syncState)}',
+                              '${books.length} buku · '
+                              '${_syncLabel(bookProvider.syncState)}',
                               style: textTheme.bodyMedium?.copyWith(
                                 color: colorScheme.onSurfaceVariant,
                               ),
@@ -167,6 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ],
                       ),
+
                       const SizedBox(height: 8),
                       const Divider(),
                     ],
@@ -195,7 +228,9 @@ class _HomeScreenState extends State<HomeScreen> {
       return _CenteredScrollBody(
         child: ErrorBox(
           message: bookProvider.error ?? 'Gagal memuat katalog.',
-          onRetry: () => context.read<BookProvider>().refresh(),
+          onRetry: () {
+            context.read<BookProvider>().refresh();
+          },
         ),
       );
     }
@@ -203,6 +238,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (books.isEmpty) {
       final trimmedQuery = bookProvider.query.trim();
       final Widget empty;
+
       if (trimmedQuery.isNotEmpty) {
         empty = EmptyState(
           icon: Icons.search_off,
@@ -219,15 +255,19 @@ class _HomeScreenState extends State<HomeScreen> {
           title: 'Belum ada buku',
           message: 'Tambahkan buku pertamamu ke katalog.',
           actionLabel: 'Tambah buku',
-          onAction: () => Navigator.pushNamed(context, AppRoutes.bookAdd),
+          onAction: () {
+            Navigator.pushNamed(context, AppRoutes.bookAdd);
+          },
         );
       }
+
       return _CenteredScrollBody(child: empty);
     }
 
     if (isGrid) {
       final screenWidth = MediaQuery.sizeOf(context).width;
       final textScale = MediaQuery.textScalerOf(context).scale(1);
+
       final n = (screenWidth / 180).floor().clamp(2, 4);
       final cellWidth = (screenWidth - 48 - (n - 1) * 16) / n;
       final mainAxisExtent = cellWidth * 1.5 + 128 * textScale;
@@ -243,6 +283,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         itemBuilder: (context, index) {
           final book = books[index];
+
           return BookCard.grid(
             book: book,
             onTap: () => _openDetail(book),
@@ -263,6 +304,7 @@ class _HomeScreenState extends State<HomeScreen> {
       separatorBuilder: (_, _) => const Divider(),
       itemBuilder: (context, index) {
         final book = books[index];
+
         return BookCard.list(
           book: book,
           onTap: () => _openDetail(book),
@@ -275,6 +317,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+/// Widget untuk menempatkan empty state atau error di tengah halaman.
 class _CenteredScrollBody extends StatelessWidget {
   const _CenteredScrollBody({required this.child});
 

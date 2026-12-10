@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-// SEMENTARA: stub Book; diganti models/book.dart (Orang 2) saat integrasi.
-import '../dev/book_stub.dart';
+import '../models/book.dart';
 import '../screens/add_book_screen.dart';
+import '../screens/api_book_list_screen.dart';
 import '../screens/book_detail_screen.dart';
 import '../screens/collection_screen.dart';
 import '../screens/edit_book_screen.dart';
@@ -21,10 +21,14 @@ class AppRoutes {
   static const String login = '/login';
   static const String register = '/register';
   static const String home = '/home';
+
   static const String bookAdd = '/book/add';
-  static const String bookScan = '/book/scan'; // mengembalikan String? isbn
-  static const String bookDetail = '/book/detail'; // argumen: String bookId
-  static const String bookEdit = '/book/edit'; // argumen: Book, kembali: Book?
+  static const String bookScan = '/book/scan';
+  static const String bookDetail = '/book/detail';
+  static const String bookEdit = '/book/edit';
+
+  static const String apiBookList = '/book/api';
+
   static const String collection = '/collection';
   static const String profile = '/profile';
 }
@@ -39,14 +43,19 @@ class AppRouter {
       AppRoutes.login => const LoginScreen(),
       AppRoutes.register => const RegisterScreen(),
       AppRoutes.home => const HomeScreen(),
+
       AppRoutes.bookAdd => const AddBookScreen(),
-      // Hasil pop yang diharapkan: String? isbn (lihat instruction.md §6).
       AppRoutes.bookScan => const ScanIsbnScreen(),
       AppRoutes.bookDetail => _buildDetailRoute(settings.arguments),
       AppRoutes.bookEdit => _buildEditRoute(settings.arguments),
+
+      // Halaman pencarian buku dari Google Books API.
+      AppRoutes.apiBookList => const ApiBookListScreen(),
+
       AppRoutes.collection => const CollectionScreen(),
       AppRoutes.profile => const ProfileScreen(),
-      // Route tak dikenal diarahkan kembali ke SplashScreen sebagai fallback aman.
+
+      // Route tak dikenal diarahkan ke SplashScreen.
       _ => const SplashScreen(),
     };
 
@@ -57,6 +66,7 @@ class AppRouter {
     if (arguments is String && arguments.trim().isNotEmpty) {
       return BookDetailScreen(bookId: arguments);
     }
+
     return const _InvalidRouteArgsScreen(
       title: 'Detail Buku',
       message: 'ID buku tidak ditemukan atau tidak valid.',
@@ -67,6 +77,7 @@ class AppRouter {
     if (arguments is Book) {
       return EditBookScreen(book: arguments);
     }
+
     return const _InvalidRouteArgsScreen(
       title: 'Edit Buku',
       message: 'Data buku tidak ditemukan atau tidak valid.',
@@ -74,6 +85,7 @@ class AppRouter {
   }
 }
 
+/// Halaman fallback ketika argumen navigasi tidak valid.
 class _InvalidRouteArgsScreen extends StatelessWidget {
   const _InvalidRouteArgsScreen({required this.title, required this.message});
 
