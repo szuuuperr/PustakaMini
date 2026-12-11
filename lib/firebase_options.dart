@@ -1,44 +1,45 @@
-// Konfigurasi Firebase untuk PustakaMini.
+// Konfigurasi Firebase untuk PustakaMini (proyek: pustaka-mini).
 //
-// PENTING: berkas ini adalah PLACEHOLDER. Ganti dengan hasil perintah:
+// Berkas ini dihasilkan dari konfigurasi aplikasi Android
+// `android/app/google-services.json`. Bila proyek Firebase, nama paket, atau
+// aplikasi Android berubah, jalankan ulang:
 //
-//   dart pub global activate flutterfire_cli
-//   flutterfire configure --project=<id-proyek-firebase-anda>
+//   flutterfire configure
 //
-// Perintah tersebut menimpa berkas ini sekaligus membuat
-// `android/app/google-services.json` dan mendaftarkan aplikasi Android.
-// Aktifkan juga metode masuk "Email/Password" di Firebase Console
-// (Authentication > Sign-in method) serta buat database Cloud Firestore.
-//
-// Selama placeholder dipakai, aplikasi akan melempar pesan yang jelas saat
-// `DefaultFirebaseOptions.currentPlatform` diakses (lihat lib/main.dart).
-//
-// Bentuk berkas hasil `flutterfire configure` (isi nilai dengan milik proyek
-// Firebase Anda):
-//
-// class DefaultFirebaseOptions {
-//   static FirebaseOptions get currentPlatform => const FirebaseOptions(
-//     apiKey: '...',
-//     appId: '...',
-//     messagingSenderId: '...',
-//     projectId: '...',
-//     authDomain: '...',
-//     storageBucket: '...',
-//   );
-// }
+// Catatan: konfigurasi klien Firebase (apiKey, appId, dll.) bukan rahasia
+// server; keamanan data diatur oleh `firestore.rules` dan Firebase Auth.
 
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 
 /// Opsi Firebase per platform.
-///
-/// Ganti seluruh isi berkas ini dengan hasil `flutterfire configure`.
 class DefaultFirebaseOptions {
   const DefaultFirebaseOptions._();
 
   static FirebaseOptions get currentPlatform {
-    throw UnsupportedError(
-      'Firebase belum dikonfigurasi. Jalankan `flutterfire configure` di root '
-      'proyek, lalu ganti lib/firebase_options.dart dengan berkas hasilnya.',
-    );
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'PustakaMini saat ini hanya menargetkan Android.',
+      );
+    }
+
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return android;
+      default:
+        throw UnsupportedError(
+          'Platform ${defaultTargetPlatform.name} belum dikonfigurasi. '
+          'Jalankan `flutterfire configure` untuk menambahkannya.',
+        );
+    }
   }
+
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'AIzaSyAIrwLR0QeDESIMb4OeK1x4MV2zm_Nj39M',
+    appId: '1:308366428672:android:95c35af17abe2f91d726e5',
+    messagingSenderId: '308366428672',
+    projectId: 'pustaka-mini',
+    storageBucket: 'pustaka-mini.firebasestorage.app',
+  );
 }

@@ -39,7 +39,7 @@ lib/
   [x] app/
     [x] routes.dart             # AppRoutes & AppRouter.onGenerateRoute
     [x] theme.dart              # token warna, tema terang & gelap
-  [x] firebase_options.dart     # placeholder; diganti hasil flutterfire configure
+  [x] firebase_options.dart     # opsi Firebase Android (proyek pustaka-mini)
   [ ] config/
     [ ] api_config.dart         # base URL & (opsional) API key
   [x] core/
@@ -112,7 +112,7 @@ Saat ini terpasang di `pubspec.yaml`:
 - `firebase_core`, `firebase_auth`, `cloud_firestore`
 - `cupertino_icons`, `flutter_lints` (`dev_dependencies`)
 
-Catatan: `lib/firebase_options.dart` masih placeholder. Jalankan `flutterfire configure` (lihat langkah menjalankan) sebelum aplikasi dijalankan agar Firebase aktif.
+Catatan: `lib/firebase_options.dart` sudah diisi untuk proyek Firebase `pustaka-mini` (aplikasi Android `com.example.pustaka_mini`), dan `android/app/google-services.json` sudah tersedia. Bila memakai proyek Firebase lain atau mengganti nama paket, jalankan ulang `flutterfire configure` (lihat langkah menjalankan).
 
 ## Catatan API Key
 

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "308366428672",
+    "project_id": "pustaka-mini",
+    "storage_bucket": "pustaka-mini.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:308366428672:android:95c35af17abe2f91d726e5",
+        "android_client_info": {
+          "package_name": "com.example.pustaka_mini"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIrwLR0QeDESIMb4OeK1x4MV2zm_Nj39M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
