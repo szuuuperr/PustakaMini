@@ -1,11 +1,8 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-// SEMENTARA: stub AuthProvider, SettingsProvider, & DevPanelScreen; diganti saat integrasi.
-import '../dev/auth_provider_stub.dart';
-import '../dev/dev_panel_screen.dart';
-import '../dev/settings_provider_stub.dart';
+import '../providers/auth_provider.dart';
+import '../providers/settings_provider.dart';
 import '../widgets/user_avatar.dart';
 
 /// Layar 10: Profil & Pengaturan — info pengguna serta preferensi tema dan tampilan katalog.
@@ -95,25 +92,6 @@ class ProfileScreen extends StatelessWidget {
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
-              if (kDebugMode) ...[
-                const SizedBox(height: 24),
-                const Divider(),
-                // SEMENTARA: akses panel uji sementara, dihapus saat integrasi.
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.bug_report_outlined),
-                  title: const Text('Alat uji (sementara)'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => const DevPanelScreen(),
-                      ),
-                    );
-                  },
-                ),
-              ],
             ],
           ),
         ),

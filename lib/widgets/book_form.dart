@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
-// SEMENTARA: stub Book, validator, & ISBN; diganti saat integrasi.
-import '../dev/book_stub.dart';
-import '../dev/isbn_utils_stub.dart';
-import '../dev/validators_stub.dart';
+import '../core/utils/isbn_utils.dart';
+import '../core/utils/validators.dart';
+import '../models/book.dart';
 
 /// Formulir data buku yang dipakai bersama oleh layar Tambah dan Edit.
 class BookForm extends StatefulWidget {

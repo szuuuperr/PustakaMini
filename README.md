@@ -42,8 +42,8 @@ lib/
   [x] firebase_options.dart     # placeholder; diganti hasil flutterfire configure
   [ ] config/
     [ ] api_config.dart         # base URL & (opsional) API key
-  [ ] core/
-    [ ] utils/                  # fungsi bantu murni (validator, formatter, isbn_utils)
+  [x] core/
+    [x] utils/                  # isbn_utils.dart, validators.dart
     [ ] constants.dart
   [x] models/
     [x] book.dart               # Book: fromJson/fromMap/toMap/copyWith
@@ -53,13 +53,13 @@ lib/
     [x] firestore_service.dart  # CRUD users/{uid} & users/{uid}/books
     [x] local_db_service.dart   # sqflite: cache, status synced, tombstone hapus
     [x] prefs_service.dart      # SharedPreferences: isDarkMode, catalogView
-    [ ] books_api_service.dart  # http -> Google Books (Orang 3)
+    [x] books_api_service.dart  # http -> Google Books (Orang 3)
   [x] repositories/
     [x] book_repository.dart    # gabung Firestore + SQLite (cache/sinkron)
-  [ ] providers/                # sementara memakai stub di lib/dev/
-    [ ] auth_provider.dart
-    [ ] book_provider.dart
-    [ ] settings_provider.dart
+  [x] providers/
+    [x] auth_provider.dart      # sesi Firebase + profil Firestore
+    [x] book_provider.dart      # katalog, filter, sinkron, Google Books
+    [x] settings_provider.dart  # tema & tampilan katalog (persisten)
   [x] screens/
     [x] splash_screen.dart      # cek sesi -> Beranda/Login
     [x] login_screen.dart       # masuk email + sandi
@@ -78,7 +78,7 @@ lib/
 [x] assets/fonts/
 [x] firestore.rules             # security rules users/{uid}
 [ ] screenshots/
-[x] test/widget_test.dart       # smoke test PustakaApp
+[x] test/                       # unit + widget test
 [x] README.md
 ```
 
@@ -94,11 +94,11 @@ lib/
 | Job 6 — Responsif & Reusable | `lib/widgets/book_card.dart`, `status_chip.dart`, grid responsif di `home_screen.dart` |
 | Job 7 — Sesuai Lab Sheet | — |
 | Job 8 — Navigasi | `lib/app/routes.dart`, `lib/screens/splash_screen.dart` (navigasi uji sementara) |
-| Job 9 — State Management | Sementara `lib/dev/*_provider_stub.dart`; provider asli di `lib/providers/` menyusul (Orang 3) |
+| Job 9 — State Management | `lib/providers/auth_provider.dart`, `book_provider.dart`, `settings_provider.dart` |
 | Job 10 — Penyimpanan Lokal | `lib/services/local_db_service.dart` (sqflite), `lib/services/prefs_service.dart` (SharedPreferences) |
 | Job 11 — Sesuai Lab Sheet | — |
-| Job 12 — Firebase | `lib/services/auth_service.dart`, `lib/services/firestore_service.dart`, `lib/firebase_options.dart`, `firestore.rules` |
-| REST API (Google Books) | — |
+| Job 12 — Firebase | `lib/services/auth_service.dart`, `lib/services/firestore_service.dart`, `lib/providers/auth_provider.dart`, `lib/main.dart`, `lib/firebase_options.dart`, `firestore.rules` |
+| REST API (Google Books) | `lib/services/books_api_service.dart`, `lib/core/utils/isbn_utils.dart`, `lib/providers/book_provider.dart`, `lib/screens/api_book_list_screen.dart`, `api_book_detail_screen.dart` |
 
 ## Sumber Luar
 

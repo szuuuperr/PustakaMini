@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-// SEMENTARA: stub validasi ISBN; diganti core/utils/isbn_utils.dart saat integrasi.
-import '../dev/isbn_utils_stub.dart';
+import '../core/utils/isbn_utils.dart';
 
 /// Menampilkan dialog konfirmasi dua tombol (Batal bergaris dan Konfirmasi solid).
 /// Mengembalikan `true` bila dikonfirmasi dan `false` bila dibatalkan atau ditutup.

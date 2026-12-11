@@ -4,8 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-// SEMENTARA: stub validasi ISBN; diganti core/utils/isbn_utils.dart saat integrasi.
-import '../dev/isbn_utils_stub.dart';
+import '../core/utils/isbn_utils.dart';
 import '../widgets/app_dialogs.dart';
 import '../widgets/scan_overlay.dart';
 

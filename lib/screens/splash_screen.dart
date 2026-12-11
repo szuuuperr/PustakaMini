@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../app/routes.dart';
-// SEMENTARA: stub AuthProvider; diganti provider asli Orang 3 saat integrasi.
-import '../dev/auth_provider_stub.dart';
+import '../providers/auth_provider.dart';
 
 /// Layar 1: Splash — menampilkan wordmark dan memeriksa status sesi pengguna.
 class SplashScreen extends StatefulWidget {

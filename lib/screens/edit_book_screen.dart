@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-// SEMENTARA: stub Book & BookProvider; diganti saat integrasi.
-import '../dev/book_provider_stub.dart';
-import '../dev/book_stub.dart';
+import '../models/book.dart';
+import '../providers/book_provider.dart';
 import '../widgets/app_dialogs.dart';
 import '../widgets/book_form.dart';
 import '../widgets/cover_image.dart';

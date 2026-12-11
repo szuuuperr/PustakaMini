@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../app/routes.dart';
-// SEMENTARA: stub AuthProvider & validator; diganti saat integrasi.
-import '../dev/auth_provider_stub.dart';
-import '../dev/validators_stub.dart';
+import '../core/utils/validators.dart';
+import '../providers/auth_provider.dart';
 import '../widgets/error_box.dart';
 
 /// Layar 2: Masuk — autentikasi akun dengan email dan kata sandi.

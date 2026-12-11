@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../app/routes.dart';
-// SEMENTARA: stub BookProvider & ISBN; diganti saat integrasi.
-import '../dev/book_provider_stub.dart';
-import '../dev/isbn_utils_stub.dart';
+import '../core/utils/isbn_utils.dart';
+import '../providers/book_provider.dart';
 import '../widgets/app_dialogs.dart';
 import '../widgets/book_form.dart';
 import '../widgets/error_box.dart';

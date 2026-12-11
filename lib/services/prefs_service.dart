@@ -5,6 +5,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///
 /// Panggil [init] sekali saat aplikasi mulai, sebelum provider dibuat.
 class PrefsService {
+  PrefsService._();
+
+  /// Instance bersama agar hasil [init] dapat dipakai seluruh provider.
+  static final PrefsService _singleton = PrefsService._();
+
+  factory PrefsService() => _singleton;
+
   static const String _isDarkModeKey = 'isDarkMode';
   static const String _catalogViewKey = 'catalogView';
 

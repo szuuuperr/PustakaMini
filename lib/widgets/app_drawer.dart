@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../app/routes.dart';
-// SEMENTARA: stub AuthProvider; diganti saat integrasi.
-import '../dev/auth_provider_stub.dart';
+import '../providers/auth_provider.dart';
 import 'user_avatar.dart';
 
 /// Drawer navigasi utama pada layar Beranda.

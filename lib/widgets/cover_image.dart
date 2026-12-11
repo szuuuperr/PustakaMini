@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../dev/book_stub.dart';
+import '../models/book.dart';
 
 /// Menampilkan sampul buku dari [Book.coverUrl] dengan sampul pengganti berwarna
 /// dan berinisial di bawahnya ketika URL kosong, sedang dimuat, atau gagal dimuat.

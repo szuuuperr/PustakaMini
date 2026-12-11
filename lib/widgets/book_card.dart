@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../dev/book_stub.dart';
+import '../models/book.dart';
 import 'cover_image.dart';
 import 'status_chip.dart';
 
