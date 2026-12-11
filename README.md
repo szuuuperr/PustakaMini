@@ -23,10 +23,20 @@ PustakaMini adalah aplikasi katalog buku pribadi berbasis Flutter untuk mencatat
    Perintah ini menimpa `lib/firebase_options.dart` dengan konfigurasi proyek Anda dan membuat `android/app/google-services.json`.
    Di Firebase Console, aktifkan **Authentication > Sign-in method > Email/Password** dan buat database **Cloud Firestore**.
 3. Terapkan aturan keamanan Firestore dari `firestore.rules` (salin isinya ke Firebase Console > Firestore > Rules, atau `firebase deploy --only firestore:rules`).
-4. Jalankan aplikasi dari root proyek:
+4. **API key Google Books (disarankan).** Tanpa key, aplikasi memakai kuota publik bersama yang mudah habis (HTTP 429) sehingga pencarian otomatis dan pindai ISBN gagal. Kuota per proyek Google Cloud jauh lebih lega:
+   1. Buka [Google Cloud Console](https://console.cloud.google.com/) pada proyek yang sama dengan Firebase (`pustaka-mini`).
+   2. **APIs & Services > Library** → cari **Books API** → **Enable**.
+   3. **APIs & Services > Credentials** → **Create credentials > API key**.
+   4. Batasi key: **API restrictions** → hanya **Books API**. Jangan memakai pembatasan **Android apps** untuk key ini karena request dari package `http` tidak mengirim header package/SHA-1 sehingga akan ditolak 403.
+   5. Jalankan aplikasi dengan key:
+      ```bash
+      flutter run --dart-define=GOOGLE_BOOKS_API_KEY=<api-key-anda>
+      ```
+      Untuk VS Code, tambahkan `"args": ["--dart-define=GOOGLE_BOOKS_API_KEY=<api-key-anda>"]` pada `launch.json`. Key tidak disimpan di source code.
+5. Jalankan aplikasi dari root proyek:
    ```bash
    flutter pub get
-   flutter run
+   flutter run --dart-define=GOOGLE_BOOKS_API_KEY=<api-key-anda>
    ```
 
 ## Struktur Folder
@@ -40,8 +50,8 @@ lib/
     [x] routes.dart             # AppRoutes & AppRouter.onGenerateRoute
     [x] theme.dart              # token warna, tema terang & gelap
   [x] firebase_options.dart     # opsi Firebase Android (proyek pustaka-mini)
-  [ ] config/
-    [ ] api_config.dart         # base URL & (opsional) API key
+  [x] config/
+    [x] api_config.dart         # API key Google Books dari --dart-define
   [x] core/
     [x] utils/                  # isbn_utils.dart, validators.dart
     [ ] constants.dart
@@ -116,4 +126,4 @@ Catatan: `lib/firebase_options.dart` sudah diisi untuk proyek Firebase `pustaka-
 
 ## Catatan API Key
 
-Endpoint dasar Google Books Volumes API (`https://www.googleapis.com/books/v1/volumes`) dapat dipakai tanpa kunci API. Apabila kunci API digunakan, simpan hanya di `lib/config/api_config.dart` dan jangan di-hardcode di tempat lain.
+Endpoint dasar Google Books Volumes API (`https://www.googleapis.com/books/v1/volumes`) dapat dipakai tanpa kunci API, tetapi kuota publiknya mudah habis. Apabila kunci API digunakan, berikan lewat `--dart-define=GOOGLE_BOOKS_API_KEY=...`; `lib/config/api_config.dart` membaca nilainya dan kunci tidak pernah di-hardcode di source code.

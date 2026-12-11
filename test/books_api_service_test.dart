@@ -104,6 +104,37 @@ void main() {
 
       service.dispose();
     });
+
+    test('menambahkan API key ke parameter permintaan bila tersedia', () async {
+      final client = MockClient((request) async {
+        expect(request.url.queryParameters['key'], 'kunci-uji');
+        return http.Response(jsonEncode({'totalItems': 0}), 200);
+      });
+
+      final service = BooksApiService(client: client, apiKey: 'kunci-uji');
+
+      await service.search('Flutter');
+
+      service.dispose();
+    });
+
+    test('memakai cache untuk kueri yang sama', () async {
+      var requestCount = 0;
+
+      final client = MockClient((request) async {
+        requestCount++;
+        return http.Response(jsonEncode({'totalItems': 0}), 200);
+      });
+
+      final service = BooksApiService(client: client);
+
+      await service.search('Flutter');
+      await service.search('Flutter');
+
+      expect(requestCount, 1);
+
+      service.dispose();
+    });
   });
 
   group('BooksApiService - fetchByIsbn', () {
