@@ -31,6 +31,11 @@ dependencies:
   flutter:
     sdk: flutter
 
+  # Firebase (mengikuti lab sheet bagian A.4)
+  firebase_core: ^4.6.0
+  firebase_auth: ^6.3.0
+  cloud_firestore: ^6.2.0
+
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
@@ -40,9 +45,6 @@ dependencies:
   path: ^1.9.1
   http: ^1.6.0
   mobile_scanner: ^7.5.0
-  firebase_core: ^5.2.0
-  firebase_auth: ^7.1.0
-  cloud_firestore: ^7.2.0
 
 dev_dependencies:
   flutter_test:
@@ -54,7 +56,6 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-  firebase_core_platform_interface: ^8.2.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
