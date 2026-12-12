@@ -5,8 +5,8 @@ PustakaMini adalah aplikasi katalog buku pribadi berbasis Flutter untuk mencatat
 ## Anggota
 
 - `[Atmim Nusuki/24051130013]` (Orang 1 — Frontend & UI/UX)
-- `[M Yafi/2405113]` (Orang 2 — Backend & Database)
-- `[Adela/2405113]` (Orang 3 — Integrasi & Pengujian)
+- `[M Yafi Adyatma/24051130024]` (Orang 2 — Backend & Database)
+- `[Adela Annur Aziiza/24051130014]` (Orang 3 — Integrasi & Pengujian)
 
 ## Cara Menjalankan
 
@@ -14,7 +14,7 @@ PustakaMini adalah aplikasi katalog buku pribadi berbasis Flutter untuk mencatat
    - `Fraunces-SemiBold.ttf`
    - `SourceSans3-Regular.ttf`
    - `SourceSans3-SemiBold.ttf`
-   *(Unduh keluarga font dari Google Fonts, ambil berkas TTF statis, lalu sesuaikan namanya seperti daftar di atas.)*
+     _(Unduh keluarga font dari Google Fonts, ambil berkas TTF statis, lalu sesuaikan namanya seperti daftar di atas.)_
 2. Konfigurasi Firebase (wajib sekali, sebelum `flutter run`):
    ```bash
    dart pub global activate flutterfire_cli
@@ -94,30 +94,33 @@ lib/
 
 ## Tabel Modul → File & Layar
 
-| Modul | File / Layar |
-|---|---|
-| Job 1 — Pengenalan Flutter | `lib/main.dart`, `README.md`, struktur `lib/` |
-| Job 2 — Dasar Dart | — |
-| Job 3 — OOP & Async | `lib/models/book.dart`, `lib/models/app_user.dart` (class, `fromJson`/`toMap`, `copyWith`), `async/await` + `try-catch` di service/repository |
-| Job 4 — Widget | `lib/main.dart`, layar di `lib/screens/`, widget reusable di `lib/widgets/` |
-| Job 5 — Layout Dasar | `lib/screens/book_detail_screen.dart`, `lib/widgets/book_card.dart` (Row/Column/Container/Stack/Expanded) |
-| Job 6 — Responsif & Reusable | `lib/widgets/book_card.dart`, `status_chip.dart`, grid responsif di `home_screen.dart` |
-| Job 7 — Sesuai Lab Sheet | — |
-| Job 8 — Navigasi | `lib/app/routes.dart`, `lib/screens/splash_screen.dart` (navigasi uji sementara) |
-| Job 9 — State Management | `lib/providers/auth_provider.dart`, `book_provider.dart`, `settings_provider.dart` |
-| Job 10 — Penyimpanan Lokal | `lib/services/local_db_service.dart` (sqflite), `lib/services/prefs_service.dart` (SharedPreferences) |
-| Job 11 — Sesuai Lab Sheet | — |
-| Job 12 — Firebase | `lib/services/auth_service.dart`, `lib/services/firestore_service.dart`, `lib/providers/auth_provider.dart`, `lib/main.dart`, `lib/firebase_options.dart`, `firestore.rules` |
-| REST API (Google Books) | `lib/services/books_api_service.dart`, `lib/core/utils/isbn_utils.dart`, `lib/providers/book_provider.dart`, `lib/screens/api_book_list_screen.dart`, `api_book_detail_screen.dart` |
+| Modul                        | File / Layar                                                                                                                                                                        |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Job 1 — Pengenalan Flutter   | `lib/main.dart`, `README.md`, struktur `lib/`                                                                                                                                       |
+| Job 2 — Dasar Dart           | —                                                                                                                                                                                   |
+| Job 3 — OOP & Async          | `lib/models/book.dart`, `lib/models/app_user.dart` (class, `fromJson`/`toMap`, `copyWith`), `async/await` + `try-catch` di service/repository                                       |
+| Job 4 — Widget               | `lib/main.dart`, layar di `lib/screens/`, widget reusable di `lib/widgets/`                                                                                                         |
+| Job 5 — Layout Dasar         | `lib/screens/book_detail_screen.dart`, `lib/widgets/book_card.dart` (Row/Column/Container/Stack/Expanded)                                                                           |
+| Job 6 — Responsif & Reusable | `lib/widgets/book_card.dart`, `status_chip.dart`, grid responsif di `home_screen.dart`                                                                                              |
+| Job 7 — Sesuai Lab Sheet     | —                                                                                                                                                                                   |
+| Job 8 — Navigasi             | `lib/app/routes.dart`, `lib/screens/splash_screen.dart` (navigasi uji sementara)                                                                                                    |
+| Job 9 — State Management     | `lib/providers/auth_provider.dart`, `book_provider.dart`, `settings_provider.dart`                                                                                                  |
+| Job 10 — Penyimpanan Lokal   | `lib/services/local_db_service.dart` (sqflite), `lib/services/prefs_service.dart` (SharedPreferences)                                                                               |
+| Job 11 — Sesuai Lab Sheet    | —                                                                                                                                                                                   |
+| Job 12 — Firebase            | `lib/services/auth_service.dart`, `lib/services/firestore_service.dart`, `lib/providers/auth_provider.dart`, `lib/main.dart`, `lib/firebase_options.dart`, `firestore.rules`        |
+| REST API (Google Books)      | `lib/services/books_api_service.dart`, `lib/core/utils/isbn_utils.dart`, `lib/providers/book_provider.dart`, `lib/screens/api_book_list_screen.dart`, `api_book_detail_screen.dart` |
 
 ## Sumber Luar
 
 ### Font
+
 - **Fraunces** — SIL Open Font License 1.1: https://fonts.google.com/specimen/Fraunces
 - **Source Sans 3** — SIL Open Font License 1.1: https://fonts.google.com/specimen/Source+Sans+3
 
 ### Paket Dart/Flutter (`pubspec.yaml`)
+
 Saat ini terpasang di `pubspec.yaml`:
+
 - `provider`, `shared_preferences`, `sqflite`, `path`, `http`, `mobile_scanner`
 - `firebase_core`, `firebase_auth`, `cloud_firestore`
 - `cupertino_icons`, `flutter_lints` (`dev_dependencies`)
